@@ -6,16 +6,28 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).parent
-W, H = 1180, 750
+W, H = 1280, 860
 FONT = Path(r"C:\Windows\Fonts\consola.ttf")
 FONT_BOLD = Path(r"C:\Windows\Fonts\consolab.ttf")
 PORTRAIT_DARK = ROOT / "binary_portrait_dark.png"
 PORTRAIT_LIGHT = ROOT / "binary_portrait_light.png"
 
-PANEL = (24, 72, 454, 726)
-SCAN_Y0, SCAN_Y1 = 108, 710
+PANEL = (28, 78, 488, 832)
+SCAN_Y0, SCAN_Y1 = 118, 812
 GIF_FRAMES = 24
 GIF_DURATION_MS = 110
+
+# Typography — sized for readability on GitHub profile README
+FS_TITLE = 18
+FS_AVATAR = 15
+FS_HEADER = 20
+FS_PROFILE = 17
+FS_BODY = 16
+FS_FOOTER = 16
+LH_PROFILE = 34
+LH_BODY = 32
+VALUE_COL = 720
+RIGHT_X = 520
 
 PROFILE = [
     ("Subject", "Ammar Chaudhry", False),
@@ -32,14 +44,6 @@ TECH = [
     ("Core Backend", "Node.js · NestJS · REST APIs"),
     ("Core Database", "MongoDB · PostgreSQL · Firebase"),
     ("Core DevOps", "Docker · AWS · Git · Figma"),
-]
-
-STATS = [
-    ("Contributions", "1,086  (Jan 1 - Present)"),
-    ("Current Streak", "6 days  (Jul 6 - Jul 11)"),
-    ("Longest Streak", "6 days  (Mar 30 - Apr 4)"),
-    ("Profile Views", "159"),
-    ("Followers", "0"),
 ]
 
 CONTACT = [
@@ -109,7 +113,7 @@ def paste_portrait(base: Image.Image, dark: bool) -> None:
     if bbox:
         portrait = portrait.crop(bbox)
 
-    box = (PANEL[0] + 10, PANEL[1] + 26, PANEL[2] - 10, PANEL[3] - 10)
+    box = (PANEL[0] + 12, PANEL[1] + 28, PANEL[2] - 12, PANEL[3] - 12)
     bw, bh = box[2] - box[0], box[3] - box[1]
     portrait.thumbnail((bw, bh), Image.Resampling.LANCZOS)
     px = box[0] + (bw - portrait.width) // 2
@@ -132,8 +136,9 @@ def draw_scanline(img: Image.Image, scan_y: int, t: dict) -> None:
 def draw_tech_row(img: Image.Image, y: int, t: dict) -> None:
     overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
-    draw_rounded_rect_rgba(od, (484, y - 2, 1154, y + 16), 4, t["row_fill"])
-    od.rounded_rectangle((484, y - 2, 1154, y + 16), radius=4, outline=t["row_border"], width=1)
+    row_h = FS_BODY + 12
+    draw_rounded_rect_rgba(od, (RIGHT_X - 6, y - 3, W - 28, y + row_h - 3), 5, t["row_fill"])
+    od.rounded_rectangle((RIGHT_X - 6, y - 3, W - 28, y + row_h - 3), radius=5, outline=t["row_border"], width=1)
     img.paste(composite_rgba(img, overlay))
 
 
@@ -144,53 +149,45 @@ def build_frame(dark: bool, scan_y: int | None = None) -> Image.Image:
 
     draw.rounded_rectangle((0, 0, W - 1, H - 1), radius=18, outline=t["border"], width=2)
 
-    for cx, color in [(36, (239, 68, 68)), (58, (245, 158, 11)), (80, (34, 197, 94))]:
-        draw.ellipse((cx - 6, 30, cx + 6, 42), fill=color)
-    draw.text((104, 28), "macbuilds-dev / README.md", font=font(13), fill=t["muted"])
+    for cx, color in [(40, (239, 68, 68)), (64, (245, 158, 11)), (88, (34, 197, 94))]:
+        draw.ellipse((cx - 7, 34, cx + 7, 48), fill=color)
+    draw.text((112, 32), "macbuilds-dev / README.md", font=font(FS_TITLE), fill=t["muted"])
 
-    draw.line((24, 58, 1156, 58), fill=t["line"], width=1)
-    draw.line((466, 58, 466, H - 24), fill=t["line"], width=1)
+    draw.line((28, 66, W - 28, 66), fill=t["line"], width=1)
+    draw.line((500, 66, 500, H - 28), fill=t["line"], width=1)
 
     draw.rounded_rectangle(PANEL, radius=8, fill=t["panel"], outline=t["line"], width=1)
-    draw.text((44, 84), "~/binary-avatar", font=font(11), fill=t["muted"])
+    draw.text((48, 92), "~/binary-avatar", font=font(FS_AVATAR), fill=t["muted"])
 
     paste_portrait(img, dark)
     if scan_y is not None:
         draw_scanline(img, scan_y, t)
 
-    draw.text((490, 84), "[ SYSTEM :: PROFILE ]", font=font(14), fill=t["header"])
-    y = 114
+    draw.text((RIGHT_X, 92), "[ SYSTEM :: PROFILE ]", font=font(FS_HEADER), fill=t["header"])
+    y = 128
     for label, value, highlight in PROFILE:
-        draw.text((490, y), label, font=font(12), fill=t["label"])
-        draw.text((640, y), value, font=font(12), fill=t["accent"] if highlight else t["value"])
-        y += 24
+        draw.text((RIGHT_X, y), label, font=font(FS_PROFILE), fill=t["label"])
+        draw.text((VALUE_COL, y), value, font=font(FS_PROFILE), fill=t["accent"] if highlight else t["value"])
+        y += LH_PROFILE
 
-    y += 10
-    draw.text((490, y), "[ TECH STACK ]", font=font(13), fill=t["header"])
-    y += 24
+    y += 16
+    draw.text((RIGHT_X, y), "[ TECH STACK ]", font=font(FS_HEADER), fill=t["header"])
+    y += LH_PROFILE
     for label, value in TECH:
         draw_tech_row(img, y, t)
-        draw.text((490, y), label, font=font(11), fill=t["label"])
-        draw.text((640, y), value, font=font(11), fill=t["value"])
-        y += 22
+        draw.text((RIGHT_X, y), label, font=font(FS_BODY), fill=t["label"])
+        draw.text((VALUE_COL, y), value, font=font(FS_BODY), fill=t["value"])
+        y += LH_BODY
 
-    y += 8
-    draw.text((490, y), "[ LIVE STATS ]", font=font(13), fill=t["header"])
-    y += 24
-    for label, value in STATS:
-        draw.text((490, y), label, font=font(11), fill=t["label"])
-        draw.text((640, y), value, font=font(11), fill=t["accent"])
-        y += 20
-
-    y += 10
-    draw.text((490, y), "[ CONTACT ]", font=font(13), fill=t["header"])
-    y += 24
+    y += 16
+    draw.text((RIGHT_X, y), "[ CONTACT ]", font=font(FS_HEADER), fill=t["header"])
+    y += LH_PROFILE
     for label, value in CONTACT:
-        draw.text((490, y), label, font=font(11), fill=t["label"])
-        draw.text((640, y), value, font=font(11), fill=t["link"])
-        y += 20
+        draw.text((RIGHT_X, y), label, font=font(FS_BODY), fill=t["label"])
+        draw.text((VALUE_COL, y), value, font=font(FS_BODY), fill=t["link"])
+        y += LH_BODY
 
-    draw.text((490, y + 16), "> status: building... always shipping_", font=font(12), fill=t["muted"])
+    draw.text((RIGHT_X, y + 24), "> status: building... always shipping_", font=font(FS_FOOTER), fill=t["muted"])
     return img
 
 
