@@ -1,4 +1,4 @@
-"""Build dark.svg and light.svg for GitHub profile README."""
+"""Build GitHub-safe dark.svg and light.svg for profile README."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -26,44 +26,45 @@ TECH = [
 ]
 
 STATS = [
-    ("Contributions", "1,086  (Jan 1 – Present)"),
-    ("Current Streak", "6 days  (Jul 6 – Jul 11)"),
-    ("Longest Streak", "6 days  (Mar 30 – Apr 4)"),
-    ("Profile Views", "156"),
+    ("Contributions", "1,086  (Jan 1 - Present)"),
+    ("Current Streak", "6 days  (Jul 6 - Jul 11)"),
+    ("Longest Streak", "6 days  (Mar 30 - Apr 4)"),
+    ("Profile Views", "159"),
     ("Followers", "0"),
 ]
 
 CONTACT = [
-    ("Mail", "muhammadammarchaudhry1@gmail.com", "mailto:muhammadammarchaudhry1@gmail.com"),
-    ("Portfolio", "macbuilds-dev.vercel.app", "https://macbuilds-dev.vercel.app/"),
-    ("LinkedIn", "linkedin.com/in/ammar-chaudhry1", "https://www.linkedin.com/in/ammar-chaudhry1/"),
-    ("GitHub", "github.com/macbuilds-dev", "https://github.com/macbuilds-dev"),
-    ("Twitter", "@Slark-labs", "https://twitter.com/Slark-labs"),
-    ("Instagram", "@itx.mac", "https://instagram.com/itx.mac"),
+    ("Mail", "muhammadammarchaudhry1@gmail.com"),
+    ("Portfolio", "macbuilds-dev.vercel.app"),
+    ("LinkedIn", "linkedin.com/in/ammar-chaudhry1"),
+    ("GitHub", "github.com/macbuilds-dev"),
+    ("Twitter", "@Slark-labs"),
+    ("Instagram", "@itx.mac"),
 ]
 
 
 def portrait_svg(lines: list[str], dark: bool) -> str:
-    fill0 = "#1e293b" if dark else "#cbd5e1"
-    fill1 = "url(#binGrad)"
-    cx, start_y, lh = 239, 118, 7.2
+    """Run-length rect portrait - compact and GitHub-safe."""
+    cell = 9.5
+    ox, oy = 88, 112
+    fill1 = "#22d3ee" if dark else "#0891b2"
     parts = ['  <g clip-path="url(#portraitClip)">']
-    for i, line in enumerate(lines):
-        y = start_y + i * lh
-        begin = 0.05 + i * 0.025
-        spans = []
-        for ch in line:
-            if ch == "1":
-                spans.append(f'<tspan fill="{fill1}">{ch}</tspan>')
-            else:
-                spans.append(f'<tspan fill="{fill0}" opacity="0.4">{ch}</tspan>')
-        parts.append(
-            f'    <text x="{cx}" y="{y:.1f}" font-size="6.8" '
-            f'font-family="ui-monospace,Consolas,monospace" text-anchor="middle" opacity="0">'
-            f'{"".join(spans)}'
-            f'<animate attributeName="opacity" from="0" to="1" begin="{begin:.2f}s" '
-            f'dur="0.12s" fill="freeze"/></text>'
-        )
+    for y, line in enumerate(lines):
+        x = 0
+        while x < len(line):
+            if line[x] != "1":
+                x += 1
+                continue
+            start = x
+            while x < len(line) and line[x] == "1":
+                x += 1
+            width = (x - start) * cell - 0.5
+            px = ox + start * cell
+            py = oy + y * cell
+            parts.append(
+                f'    <rect x="{px:.1f}" y="{py:.1f}" width="{width:.1f}" '
+                f'height="{cell - 0.8:.1f}" rx="0.5" fill="{fill1}" opacity="0.9"/>'
+            )
     parts.append("  </g>")
     return "\n".join(parts)
 
@@ -80,13 +81,12 @@ def theme(dark: bool) -> dict:
             "accent": "#22d3ee",
             "link": "#67e8f9",
             "header": "#22d3ee",
-            "row": "rgba(34,211,238,0.06)",
-            "row_border": "rgba(34,211,238,0.12)",
+            "row": "#0f172a",
+            "row_op": "0.55",
+            "row_border": "#1e3a5f",
             "scan": "#22d3ee",
             "border0": "#22d3ee",
             "border1": "#7c3aed",
-            "bin0": "#22d3ee",
-            "bin1": "#818cf8",
         }
     return {
         "bg": "#ffffff",
@@ -98,13 +98,12 @@ def theme(dark: bool) -> dict:
         "accent": "#0891b2",
         "link": "#0e7490",
         "header": "#0891b2",
-        "row": "rgba(8,145,178,0.07)",
-        "row_border": "rgba(8,145,178,0.14)",
+        "row": "#f1f5f9",
+        "row_op": "1",
+        "row_border": "#cbd5e1",
         "scan": "#0891b2",
         "border0": "#0891b2",
         "border1": "#2563eb",
-        "bin0": "#0891b2",
-        "bin1": "#4f46e5",
     }
 
 
@@ -130,7 +129,7 @@ def build(dark: bool) -> str:
         ry = tech_y + i * 22
         tech_rows.append(
             f'    <rect x="484" y="{ry - 14}" width="670" height="20" rx="4" '
-            f'fill="{t["row"]}" stroke="{t["row_border"]}" stroke-width="0.5"/>\n'
+            f'fill="{t["row"]}" fill-opacity="{t["row_op"]}" stroke="{t["row_border"]}" stroke-width="0.5"/>\n'
             f'    <text x="490" y="{ry}" font-size="11" fill="{t["label"]}">{label}</text>\n'
             f'    <text x="640" y="{ry}" font-size="11" fill="{t["value"]}">{value}</text>'
         )
@@ -139,36 +138,33 @@ def build(dark: bool) -> str:
     stats_header_y = tech_end + 10
     stats_y = stats_header_y + 24
     stats_rows = []
-    for i, (label, value) in enumerate(STATS):
-        sy = stats_y + i * 20
+    for label, value in STATS:
+        sy = stats_y
         stats_rows.append(
             f'    <text x="490" y="{sy}" font-size="11" fill="{t["label"]}">{label}</text>\n'
             f'    <text x="640" y="{sy}" font-size="11" fill="{t["accent"]}">{value}</text>'
         )
-    stats_end = stats_y + len(STATS) * 20
+        stats_y += 20
+    stats_end = stats_y
 
     contact_header_y = stats_end + 12
     contact_y = contact_header_y + 24
     contact_rows = []
-    for i, (label, value, href) in enumerate(CONTACT):
-        cy = contact_y + i * 20
+    for label, value in CONTACT:
+        cy = contact_y
         contact_rows.append(
             f'    <text x="490" y="{cy}" font-size="11" fill="{t["label"]}">{label}</text>\n'
-            f'    <a href="{href}"><text x="640" y="{cy}" font-size="11" fill="{t["link"]}" '
-            f'text-decoration="underline">{value}</text></a>'
+            f'    <text x="640" y="{cy}" font-size="11" fill="{t["link"]}">{value}</text>'
         )
-    footer_y = contact_y + len(CONTACT) * 20 + 28
+        contact_y += 20
+    footer_y = contact_y + 28
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   <defs>
     <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{t["border0"]}"/>
       <stop offset="50%" stop-color="{t["border1"]}"/>
       <stop offset="100%" stop-color="{t["border0"]}"/>
-    </linearGradient>
-    <linearGradient id="binGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t["bin0"]}"/>
-      <stop offset="100%" stop-color="{t["bin1"]}"/>
     </linearGradient>
     <clipPath id="portraitClip">
       <rect x="24" y="72" width="430" height="654" rx="8"/>
@@ -191,7 +187,7 @@ def build(dark: bool) -> str:
 
 {portrait}
 
-  <rect x="24" y="120" width="430" height="2" fill="{t["scan"]}" opacity="0.35" clip-path="url(#portraitClip)">
+  <rect x="24" y="120" width="430" height="2" fill="{t["scan"]}" opacity="0.3" clip-path="url(#portraitClip)">
     <animate attributeName="y" values="120;680;120" dur="5s" repeatCount="indefinite"/>
   </rect>
 
@@ -208,16 +204,15 @@ def build(dark: bool) -> str:
     <text x="490" y="{contact_header_y}" font-size="13" fill="{t["header"]}">[ CONTACT ]</text>
 {chr(10).join(contact_rows)}
 
-    <text x="490" y="{footer_y}" font-size="12" fill="{t["muted"]}">&gt; status: building... always shipping</text>
-    <text x="790" y="{footer_y}" font-size="12" fill="{t["accent"]}">
-      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>_
-    </text>
+    <text x="490" y="{footer_y}" font-size="12" fill="{t["muted"]}">&gt; status: building... always shipping_</text>
   </g>
 </svg>
 '''
 
 
 if __name__ == "__main__":
-    (ROOT / "dark.svg").write_text(build(True), encoding="utf-8")
-    (ROOT / "light.svg").write_text(build(False), encoding="utf-8")
-    print("Built dark.svg and light.svg")
+    dark = build(True)
+    light = build(False)
+    (ROOT / "dark.svg").write_text(dark, encoding="utf-8")
+    (ROOT / "light.svg").write_text(light, encoding="utf-8")
+    print(f"Built dark.svg ({len(dark):,} bytes) and light.svg ({len(light):,} bytes)")
