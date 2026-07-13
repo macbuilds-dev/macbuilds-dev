@@ -1,8 +1,5 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="light.svg">
-  <img src="dark.svg" alt="Ammar Chaudhry — Full-stack &amp; Mobile Engineer" width="100%" />
-</picture>
+<img src="https://raw.githubusercontent.com/macbuilds-dev/macbuilds-dev/main/dark.svg#gh-dark-mode-only" width="100%" alt="Ammar Chaudhry — Full-stack &amp; Mobile Engineer" />
+<img src="https://raw.githubusercontent.com/macbuilds-dev/macbuilds-dev/main/light.svg#gh-light-mode-only" width="100%" alt="Ammar Chaudhry — Full-stack &amp; Mobile Engineer" />
 
 ---
 
