@@ -169,7 +169,7 @@
 
     <g clip-path="url(#rightClip)" font-family="ui-monospace, 'SF Mono', monospace">
       <text x="496" y="100" font-size="28" font-weight="700" fill="#0F172A">
-        Hi <tspan fill="url(#accentGrad)">=K</tspan> I'm Ammar Chaudhry
+        Hi <tspan fill="url(#accentGrad)">&#x1F44B;</tspan> I'm Ammar Chaudhry
       </text>
 
       <text x="496" y="142" font-size="16" fill="#475569">
@@ -197,23 +197,23 @@
       </text>
 
       <text x="496" y="190" font-size="13" fill="#475569" opacity="0">
-        <tspan fill="#2563EB">ù</tspan> Location: <tspan fill="#0F172A">Pakistan</tspan>
+        <tspan fill="#2563EB">&#9679;</tspan> Location: <tspan fill="#0F172A">Gulberg III, Lahore</tspan>
         <animate attributeName="opacity" from="0" to="1" begin="2.5s" dur="0.5s" fill="freeze"/>
       </text>
       <text x="496" y="218" font-size="13" fill="#475569" opacity="0">
-        <tspan fill="#06B6D4">ù</tspan> Education: <tspan fill="#0F172A">Computer Science</tspan>
+        <tspan fill="#06B6D4">&#9679;</tspan> Education: <tspan fill="#0F172A">Computer Science</tspan>
         <animate attributeName="opacity" from="0" to="1" begin="3.2s" dur="0.5s" fill="freeze"/>
       </text>
       <text x="496" y="246" font-size="13" fill="#475569" opacity="0">
-        <tspan fill="#10B981">ù</tspan> Focus: <tspan fill="#0F172A">React Native ù NestJS ù React</tspan>
+        <tspan fill="#10B981">&#9679;</tspan> Focus: <tspan fill="#0F172A">React Native &#183; NestJS &#183; React</tspan>
         <animate attributeName="opacity" from="0" to="1" begin="3.9s" dur="0.5s" fill="freeze"/>
       </text>
       <text x="496" y="274" font-size="13" fill="#475569" opacity="0">
-        <tspan fill="#2563EB">ù</tspan> Portfolio: <tspan fill="#06B6D4">macbuilds.dev</tspan>
+        <tspan fill="#2563EB">&#9679;</tspan> Portfolio: <tspan fill="#06B6D4">macbuilds-dev.vercel.app</tspan>
         <animate attributeName="opacity" from="0" to="1" begin="4.6s" dur="0.5s" fill="freeze"/>
       </text>
-      <text x="496" y="302" font-size="13" fill="#475569" opacity="0">
-        <tspan fill="#06B6D4">ù</tspan> Email: <tspan fill="#0F172A">ammar@macbuilds.dev</tspan>
+      <text x="496" y="302" font-size="11" fill="#475569" opacity="0">
+        <tspan fill="#06B6D4">&#9679;</tspan> Email: <tspan fill="#0F172A">muhammadammarchaudhry1@gmail.com</tspan>
         <animate attributeName="opacity" from="0" to="1" begin="5.3s" dur="0.5s" fill="freeze"/>
       </text>
 
@@ -250,6 +250,8 @@
             <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite"/>
           </g>
         </a>
+        <!-- LinkedIn -->
+        <a xlink:href="https://www.linkedin.com/in/ammar-chaudhry1/">
         <g transform="translate(52,0)">
           <circle cx="18" cy="18" r="18" fill="#FFFFFF" stroke="rgba(15,23,42,0.1)" stroke-width="1"/>
           <rect x="11" y="14" width="3" height="10" fill="#2563EB"/>
@@ -257,11 +259,15 @@
           <path d="M17 14v1.5c.5-.8 1.5-1.5 3-1.5 3 0 3.5 2 3.5 4.5V24h-3v-5c0-1.2 0-2.7-1.7-2.7-1.7 0-2 1.3-2 2.7V24h-3V14h3z" fill="#2563EB" transform="translate(2,0)"/>
           <animate attributeName="opacity" values="0.7;1;0.7" dur="3.5s" repeatCount="indefinite"/>
         </g>
+        </a>
+        <a xlink:href="https://twitter.com/Slark-labs">
         <g transform="translate(104,0)">
           <circle cx="18" cy="18" r="18" fill="#FFFFFF" stroke="rgba(15,23,42,0.1)" stroke-width="1"/>
           <path d="M13 11h2.5l2 3 2.5-3H22l-3.5 4.5L23 22h-2.5l-2.5-3.5L15 22h-2.5l3.8-5L12 11z" fill="#06B6D4"/>
           <animate attributeName="opacity" values="0.7;1;0.7" dur="4s" repeatCount="indefinite"/>
         </g>
+        </a>
+        <a xlink:href="https://macbuilds-dev.vercel.app/">
         <g transform="translate(156,0)">
           <circle cx="18" cy="18" r="18" fill="#FFFFFF" stroke="rgba(15,23,42,0.1)" stroke-width="1"/>
           <rect x="10" y="12" width="16" height="12" rx="2" fill="none" stroke="#10B981" stroke-width="1.5"/>
@@ -269,10 +275,20 @@
           <circle cx="13" cy="13.5" r="0.8" fill="#10B981"/>
           <animate attributeName="opacity" values="0.7;1;0.7" dur="3.2s" repeatCount="indefinite"/>
         </g>
+        </a>
+        <a xlink:href="https://instagram.com/itx.mac">
+        <g transform="translate(208,0)">
+          <circle cx="18" cy="18" r="18" fill="#FFFFFF" stroke="rgba(15,23,42,0.1)" stroke-width="1"/>
+          <rect x="9" y="9" width="18" height="18" rx="5" fill="none" stroke="#DB2777" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="4.5" fill="none" stroke="#DB2777" stroke-width="1.5"/>
+          <circle cx="23.5" cy="12.5" r="1.2" fill="#DB2777"/>
+          <animate attributeName="opacity" values="0.7;1;0.7" dur="3.8s" repeatCount="indefinite"/>
+        </g>
+        </a>
       </g>
 
       <text x="496" y="560" font-size="12" fill="#475569" font-style="italic" opacity="0">
-        Always building. Always shipping. =ù
+        Always building. Always shipping. &#x1F680;ù
         <animate attributeName="opacity" from="0" to="0.85" begin="8s" dur="0.5s" fill="freeze"/>
       </text>
     </g>
