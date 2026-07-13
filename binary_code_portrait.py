@@ -16,13 +16,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
-OUTPUT_WIDTH = 84
+OUTPUT_WIDTH = 76
 FONT_CANDIDATES = [
     Path(r"C:\Windows\Fonts\consolab.ttf"),
     Path(r"C:\Windows\Fonts\consola.ttf"),
     Path(r"C:\Windows\Fonts\lucon.ttf"),
 ]
-FONT_SIZE = 14
+FONT_SIZE = 18
 ALPHA_THRESHOLD = 55
 BG_TOLERANCE = 55
 HEIGHT_SCALE = 0.52
