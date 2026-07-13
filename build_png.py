@@ -4,12 +4,12 @@ from __future__ import annotations
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
-from generate_binary_portrait import load_image, to_lines
 
 ROOT = Path(__file__).parent
-W, H = 1180, 750
+W, H = 1180, 650
 FONT = Path(r"C:\Windows\Fonts\consola.ttf")
 FONT_BOLD = Path(r"C:\Windows\Fonts\consolab.ttf")
+PORTRAIT_PATH = ROOT / "binary_portrait.png"
 
 PROFILE = [
     ("Subject", "Ammar Chaudhry", False),
@@ -26,14 +26,6 @@ TECH = [
     ("Core Backend", "Node.js · NestJS · REST APIs"),
     ("Core Database", "MongoDB · PostgreSQL · Firebase"),
     ("Core DevOps", "Docker · AWS · Git · Figma"),
-]
-
-STATS = [
-    ("Contributions", "1,086  (Jan 1 - Present)"),
-    ("Current Streak", "6 days  (Jul 6 - Jul 11)"),
-    ("Longest Streak", "6 days  (Mar 30 - Apr 4)"),
-    ("Profile Views", "159"),
-    ("Followers", "0"),
 ]
 
 CONTACT = [
@@ -86,30 +78,34 @@ def theme(dark: bool) -> dict:
 
 
 def draw_rounded_rect(draw, xy, radius, fill=None, outline=None, width=1):
-    x0, y0, x1, y1 = xy
     draw.rounded_rectangle(xy, radius=radius, fill=fill, outline=outline, width=width)
 
 
-def draw_portrait(draw, lines: list[str], t: dict):
-    cell = 9.5
-    ox, oy = 88, 112
-    for y, line in enumerate(lines):
-        x = 0
-        while x < len(line):
-            if line[x] != "1":
-                x += 1
-                continue
-            start = x
-            while x < len(line) and line[x] == "1":
-                x += 1
-            px = ox + start * cell
-            py = oy + y * cell
-            pw = (x - start) * cell - 0.5
-            draw.rounded_rectangle(
-                (px, py, px + pw, py + cell - 0.8),
-                radius=1,
-                fill=(*t["portrait"], 230),
-            )
+def tint_portrait(src: Image.Image, color: tuple[int, int, int]) -> Image.Image:
+    """Recolor white 0/1 glyphs to theme accent while keeping alpha."""
+    rgba = src.convert("RGBA")
+    alpha = rgba.split()[3]
+    tinted = Image.new("RGBA", rgba.size, (*color, 255))
+    tinted.putalpha(alpha)
+    return tinted
+
+
+def paste_portrait(base: Image.Image, dark: bool, t: dict) -> None:
+    if not PORTRAIT_PATH.exists():
+        raise FileNotFoundError(f"Missing {PORTRAIT_PATH} — run binary_code_portrait.py first")
+
+    portrait = tint_portrait(Image.open(PORTRAIT_PATH), t["portrait"])
+    # Crop to actual glyph content (drop empty transparent padding)
+    bbox = portrait.getbbox()
+    if bbox:
+        portrait = portrait.crop(bbox)
+
+    box = (40, 108, 438, H - 40)
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    portrait.thumbnail((bw, bh), Image.Resampling.LANCZOS)
+    px = box[0] + (bw - portrait.width) // 2
+    py = box[1] + (bh - portrait.height) // 2
+    base.paste(portrait, (px, py), portrait)
 
 
 def build_png(dark: bool) -> Image.Image:
@@ -126,45 +122,36 @@ def build_png(dark: bool) -> Image.Image:
     draw.line((24, 58, 1156, 58), fill=t["line"], width=1)
     draw.line((466, 58, 466, H - 24), fill=t["line"], width=1)
 
-    draw_rounded_rect(draw, (24, 72, 454, 726), 8, fill=t["panel"], outline=t["line"], width=1)
+    draw_rounded_rect(draw, (24, 72, 454, H - 24), 8, fill=t["panel"], outline=t["line"], width=1)
     draw.text((44, 84), "~/binary-avatar", font=font(11), fill=t["muted"])
 
-    lines = to_lines(load_image())
-    draw_portrait(draw, lines, t)
+    paste_portrait(img, dark, t)
 
     draw.text((490, 84), "[ SYSTEM :: PROFILE ]", font=font(14), fill=t["header"])
     y = 114
     for label, value, highlight in PROFILE:
         draw.text((490, y), label, font=font(12), fill=t["label"])
         draw.text((640, y), value, font=font(12), fill=t["accent"] if highlight else t["value"])
-        y += 24
+        y += 26
 
-    y += 10
+    y += 14
     draw.text((490, y), "[ TECH STACK ]", font=font(13), fill=t["header"])
-    y += 24
+    y += 26
     for label, value in TECH:
-        draw_rounded_rect(draw, (484, y - 2, 1154, y + 16), 4, fill=t["row"], outline=t["row_border"], width=1)
+        draw_rounded_rect(draw, (484, y - 2, 1154, y + 18), 4, fill=t["row"], outline=t["row_border"], width=1)
         draw.text((490, y), label, font=font(11), fill=t["label"])
         draw.text((640, y), value, font=font(11), fill=t["value"])
-        y += 22
+        y += 26
 
-    y += 8
-    draw.text((490, y), "[ LIVE STATS ]", font=font(13), fill=t["header"])
-    y += 24
-    for label, value in STATS:
-        draw.text((490, y), label, font=font(11), fill=t["label"])
-        draw.text((640, y), value, font=font(11), fill=t["accent"])
-        y += 20
-
-    y += 10
+    y += 16
     draw.text((490, y), "[ CONTACT ]", font=font(13), fill=t["header"])
-    y += 24
+    y += 26
     for label, value in CONTACT:
         draw.text((490, y), label, font=font(11), fill=t["label"])
         draw.text((640, y), value, font=font(11), fill=t["link"])
-        y += 20
+        y += 22
 
-    draw.text((490, y + 16), "> status: building... always shipping_", font=font(12), fill=t["muted"])
+    draw.text((490, y + 20), "> status: building... always shipping_", font=font(12), fill=t["muted"])
     return img
 
 
