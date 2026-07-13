@@ -1,5 +1,5 @@
-<img src="https://raw.githubusercontent.com/macbuilds-dev/macbuilds-dev/main/dark.gif#gh-dark-mode-only" width="100%" alt="Ammar Chaudhry — Mobile &amp; Full Stack Engineer" />
-<img src="https://raw.githubusercontent.com/macbuilds-dev/macbuilds-dev/main/light.gif#gh-light-mode-only" width="100%" alt="Ammar Chaudhry — Mobile &amp; Full Stack Engineer" />
+<img src="https://raw.githubusercontent.com/macbuilds-dev/macbuilds-dev/main/dark.gif?v=2#gh-dark-mode-only" width="100%" alt="Ammar Chaudhry — Mobile &amp; Full Stack Engineer" />
+<img src="https://raw.githubusercontent.com/macbuilds-dev/macbuilds-dev/main/light.gif?v=2#gh-light-mode-only" width="100%" alt="Ammar Chaudhry — Mobile &amp; Full Stack Engineer" />
 
 ---
 
