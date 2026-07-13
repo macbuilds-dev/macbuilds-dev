@@ -1,21 +1,17 @@
-<img src="https://raw.githubusercontent.com/macbuilds-dev/macbuilds-dev/main/dark.svg#gh-dark-mode-only" width="100%" alt="Ammar Chaudhry — Full-stack &amp; Mobile Engineer" />
-<img src="https://raw.githubusercontent.com/macbuilds-dev/macbuilds-dev/main/light.svg#gh-light-mode-only" width="100%" alt="Ammar Chaudhry — Full-stack &amp; Mobile Engineer" />
+<img src="https://raw.githubusercontent.com/macbuilds-dev/macbuilds-dev/main/dark.svg#gh-dark-mode-only" width="100%" alt="Ammar Chaudhry — Mobile &amp; Full Stack Engineer" />
+<img src="https://raw.githubusercontent.com/macbuilds-dev/macbuilds-dev/main/light.svg#gh-light-mode-only" width="100%" alt="Ammar Chaudhry — Mobile &amp; Full Stack Engineer" />
 
 ---
 
-### 📊 GitHub Stats
+### 🔗 Connect
 
 <p align="center">
-  <img height="180em" src="https://github-readme-stats.vercel.app/api?username=macbuilds-dev&show_icons=true&count_private=true&include_all_commits=true&theme=tokyonight" alt="github stats" />
-  <img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=macbuilds-dev&layout=compact&count_private=true&theme=tokyonight" alt="top languages" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=macbuilds-dev&theme=tokyonight" alt="streak stats" />
-</p>
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=macbuilds-dev&theme=tokyonight&no-frame=true&row=1&column=7" alt="trophies" />
+  <a href="mailto:muhammadammarchaudhry1@gmail.com">📧 Email</a> ·
+  <a href="https://macbuilds-dev.vercel.app/">🌐 Portfolio</a> ·
+  <a href="https://www.linkedin.com/in/ammar-chaudhry1/">💼 LinkedIn</a> ·
+  <a href="https://github.com/macbuilds-dev">🐙 GitHub</a> ·
+  <a href="https://twitter.com/Slark-labs">🐦 Twitter</a> ·
+  <a href="https://instagram.com/itx.mac">📸 Instagram</a>
 </p>
 
 ---
